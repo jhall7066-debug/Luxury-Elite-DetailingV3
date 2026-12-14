@@ -97,10 +97,12 @@
         { id: "state-line", type: "line", source: "omt", "source-layer": "boundary", filter: ["==", ["get", "admin_level"], 4],
           paint: { "line-color": "#4b4c58", "line-width": 1, "line-dasharray": [4, 3] } },
         { id: "zone-fill", type: "fill", source: "zone", paint: { "fill-color": "#f08ad8", "fill-opacity": 0.045 } },
+        { id: "zone-glow-wide", type: "line", source: "zone", layout: { "line-join": "round" },
+          paint: { "line-color": "#f08ad8", "line-width": 26, "line-blur": 20, "line-opacity": 0.28 } },
         { id: "zone-glow", type: "line", source: "zone", layout: { "line-join": "round" },
-          paint: { "line-color": "#f08ad8", "line-width": 10, "line-blur": 8, "line-opacity": 0.45 } },
+          paint: { "line-color": "#f08ad8", "line-width": 10, "line-blur": 6, "line-opacity": 0.6 } },
         { id: "zone-line", type: "line", source: "zone", layout: { "line-join": "round" },
-          paint: { "line-color": "#f6f0f4", "line-width": 2.2 } },
+          paint: { "line-color": "#fbeef7", "line-width": 2.6 } },
         { id: "road-names", type: "symbol", source: "omt", "source-layer": "transportation_name", minzoom: 13,
           layout: { "symbol-placement": "line", "text-field": ["get", "name"], "text-font": FONT, "text-size": 11, "text-letter-spacing": 0.05 },
           paint: { "text-color": "#8b8d99", "text-halo-color": "#0f1015", "text-halo-width": 1.4 } },
@@ -182,12 +184,14 @@
 
   function init() {
     var b = DATA.bounds;
+    /* Service Areas page on desktop the selected-area card floats over the right side of the map
+       (cardPad), so the service area is centered in the part of the map that's left uncovered. */
     try {
       map = new maplibregl.Map({
         container: canvasEl,
         style: style(),
         bounds: [[b[1], b[0]], [b[3], b[2]]],
-        fitBoundsOptions: { padding: innerWidth < 600 ? { top: 60, bottom: 56, left: 16, right: 56 } : { top: 70, bottom: 30, left: 30, right: 30 } },
+        fitBoundsOptions: { padding: innerWidth < 600 ? { top: 60, bottom: 56, left: 16, right: 56 } : { top: 70, bottom: 30, left: 30, right: 30 + cardPad } },
         minZoom: 8, maxZoom: 16, maxPitch: 70,
         attributionControl: false,
         cooperativeGestures: true,
@@ -207,13 +211,73 @@
       map.on("moveend", flipLabels);
       /* Every page opens over Cincinnati with the whole service area in view;
          on a city page that city's pin is the one highlighted. */
-      map.jumpTo({ center: [-84.512, 39.11] });
+      if (cardPad) map.setPadding({ top: 0, bottom: 0, left: 0, right: cardPad });
+      map.jumpTo({ center: CENTER });
+      map.once("idle", goLive);
+      setTimeout(goLive, 4000);
     });
     map.on("error", function (e) { if (window.console) console.warn("[LED map]", e && e.error ? e.error.message : e); });
     wireControls();
   }
 
-  /* ---------- Load MapLibre lazily ---------- */
+  /* ---------- Instant preview ----------
+     Drawn straight away from the area data (outline glow + pins), in the same place the live
+     map will show them, so the map area is never empty. The live map fades in over it once
+     its first streets have been drawn. */
+  var cardPad = root.closest(".sa-stage") && innerWidth >= 960 ? 370 : 0;
+  var CENTER = [-84.512, 39.11];
+  var preview = null;
+  function merc(lng, lat) {
+    var s = Math.sin(lat * Math.PI / 180);
+    return [(lng + 180) / 360, 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)];
+  }
+  function drawPreview() {
+    var frame = root.querySelector(".lm-frame");
+    var w = frame.clientWidth, h = frame.clientHeight;
+    if (!w || !h) return;
+    var b = DATA.bounds, pad = innerWidth < 600 ? { t: 60, b: 56, l: 16, r: 56 } : { t: 70, b: 30, l: 30, r: 30 + cardPad };
+    var p0 = merc(b[1], b[2]), p1 = merc(b[3], b[0]);
+    var k = Math.min((w - pad.l - pad.r) / (p1[0] - p0[0]), (h - pad.t - pad.b) / (p1[1] - p0[1]));
+    var c = merc(CENTER[0], CENTER[1]), cx = (w - cardPad) / 2, cy = h / 2;
+    var xy = function (lng, lat) { var m = merc(lng, lat); return [cx + (m[0] - c[0]) * k, cy + (m[1] - c[1]) * k]; };
+    var d = DATA.zone.map(function (pt, i) { var q = xy(pt[0], pt[1]); return (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1); }).join("") + "Z";
+    var NS = "http://www.w3.org/2000/svg";
+    if (preview) preview.remove();
+    preview = document.createElement("div");
+    preview.className = "lm-preview";
+    preview.setAttribute("aria-hidden", "true");
+    preview.innerHTML =
+      '<svg xmlns="' + NS + '" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '">' +
+      '<defs><pattern id="lmGrid" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M46 0H0V46" fill="none" stroke="rgba(255,255,255,0.035)"/></pattern>' +
+      '<filter id="lmGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter></defs>' +
+      '<rect width="100%" height="100%" fill="url(#lmGrid)"/>' +
+      '<path d="' + d + '" fill="#f08ad8" fill-opacity="0.05" stroke="#f08ad8" stroke-width="12" stroke-opacity="0.55" filter="url(#lmGlow)"/>' +
+      '<path d="' + d + '" fill="none" stroke="#fbeef7" stroke-width="2.6" stroke-linejoin="round"/></svg>';
+    DATA.areas.forEach(function (a) {
+      var q = xy(a.pin[1], a.pin[0]);
+      var el = document.createElement("button");
+      el.type = "button"; el.tabIndex = -1;
+      el.className = "pm" + (a.side === "left" ? " pm-left" : "") + (a.slug === current ? " on" : "");
+      el.setAttribute("data-slug", a.slug);
+      el.style.cssText = "position:absolute;left:" + (q[0] - 9).toFixed(1) + "px;top:" + (q[1] - 9).toFixed(1) + "px";
+      el.innerHTML = '<span class="pm-dot"></span>' + PIN + '<span class="pm-label">' + a.short + "</span>";
+      el.addEventListener("click", function () { select(a.slug, true); });
+      preview.appendChild(el);
+    });
+    frame.insertBefore(preview, canvasEl);
+  }
+  drawPreview();
+  document.addEventListener("led:area", function (e) {
+    if (preview) preview.querySelectorAll(".pm").forEach(function (el) { el.classList.toggle("on", el.getAttribute("data-slug") === e.detail); });
+  });
+  var rz; window.addEventListener("resize", function () { if (preview && !root.classList.contains("lm-live")) { clearTimeout(rz); rz = setTimeout(drawPreview, 150); } });
+  function goLive() {
+    if (root.classList.contains("lm-live")) return;
+    root.classList.add("lm-live");
+    setTimeout(function () { if (preview) { preview.remove(); preview = null; } }, 700);
+  }
+
+  /* ---------- Load MapLibre (right away at the top of the Service Areas page, otherwise when it scrolls near) ---------- */
   var started = false;
   function load() {
     if (started) return;
@@ -225,9 +289,11 @@
     s.src = "assets/vendor/maplibre-gl.js";
     s.onload = init;
     s.onerror = function () { root.classList.add("lm-failed"); };
+    s.async = true;
     document.head.appendChild(s);
   }
-  if ("IntersectionObserver" in window) {
+  if (root.closest(".sa-stage")) load();
+  else if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: "400px" });
     io.observe(root);
   } else load();

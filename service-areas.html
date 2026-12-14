@@ -20,7 +20,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/site.css?v=13" />
-  <link rel="stylesheet" href="assets/areas.css?v=5" />
+  <link rel="stylesheet" href="assets/areas.css?v=8" />
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
+  <link rel="preconnect" href="https://s3.amazonaws.com" crossorigin />
+  <link rel="preload" as="script" href="assets/vendor/maplibre-gl.js" />
+  <link rel="preload" as="style" href="assets/vendor/maplibre-gl.css" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -174,36 +178,10 @@
   </nav>
 
   <main id="main">
-  <section class="page-hero">
-    <div class="wrap">
-      <div class="crumbs"><a href="index.html">Home</a> / Service Areas</div>
-      <span class="eyebrow">Cincinnati &middot; Northern Kentucky &middot; Mobile</span>
-      <h1>Mobile Detailing Service Areas</h1>
-      <p>We come to your driveway, office or parking garage on both sides of the river. Find your town below, or text us your address and we'll tell you if we cover it.</p>
-      <div class="row-actions hero-row">
-        <a class="btn btn-led" href="#lookup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> Find my town</a>
-        <a class="btn btn-ghost" href="index.html#booking-form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg> Get a free quote</a>
-      </div>
-    </div>
-    <div class="strip"></div>
-  </section>
-  <div class="facts"><ul><li>5 areas</li><li>44 towns &amp; neighborhoods</li><li>Ohio + Kentucky</li><li>Free quotes</li></ul></div>
 
-  <section class="section" id="lookup">
-    <div class="wrap lookup-grid">
-      <div class="lookup reveal">
-        <span class="eyebrow blue">Check your address</span>
-        <h2>Do we come to you?</h2>
-        <form class="lookup-form" role="search" autocomplete="off">
-          <label class="sr-only" for="lk">Town, neighborhood or zip code</label>
-          <input id="lk" type="text" placeholder="Town, neighborhood or zip" inputmode="search" />
-          <button class="btn btn-led" type="submit">Check</button>
-        </form>
-        <p class="lookup-hint">Try <button type="button" data-try="Fort Thomas">Fort Thomas</button> or <button type="button" data-try="45208">45208</button></p>
-        <div class="lookup-result" aria-live="polite"></div>
-        <p class="lookup-fallback">Not on the list? We may still cover it. <a href="sms:5136159437">Text your address</a> and we'll let you know.</p>
-      </div>
-      <div class="led-map reveal">
+  <section class="sa-stage" id="lookup">
+    <div class="sa-shell">
+      <div class="led-map">
         <div class="lm-frame">
           <div class="lm-canvas" role="region" aria-label="Map of the LED Detailing service area"></div>
           <div class="lm-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-5l2.5-5h13L21 12v5"/><path d="M3 12h18"/></svg> Mobile service area</div>
@@ -227,15 +205,38 @@
           </div>
         </div>
       </div>
+      <aside class="sa-find">
+        <div class="crumbs"><a href="index.html">Home</a> / Service Areas</div>
+        <span class="eyebrow">Mobile detailing service areas</span>
+        <h1>Find your town</h1>
+        <p class="sa-sub">5 areas across Cincinnati &amp; Northern Kentucky. We detail at your address.</p>
+        <form class="lookup-form" role="search" autocomplete="off">
+          <label class="sr-only" for="lk">Town, neighborhood or zip code</label>
+          <input id="lk" type="search" placeholder="Search a town or zip" inputmode="search" />
+          <button class="btn btn-led" type="submit">Check</button>
+        </form>
+        <div class="lookup-result" aria-live="polite"></div>
+        <ul class="sa-towns" aria-label="Show an area on the map">
+          <li><button type="button" data-pick="cincinnati" aria-pressed="true">Cincinnati<b aria-hidden="true">&rarr;</b></button></li>
+          <li><button type="button" data-pick="blue-ash-montgomery" aria-pressed="false">Blue Ash &amp; Montgomery<b aria-hidden="true">&rarr;</b></button></li>
+          <li><button type="button" data-pick="covington-kenton-county" aria-pressed="false">Covington<b aria-hidden="true">&rarr;</b></button></li>
+          <li><button type="button" data-pick="newport-campbell-county" aria-pressed="false">Newport &amp; Fort Thomas<b aria-hidden="true">&rarr;</b></button></li>
+          <li><button type="button" data-pick="florence-boone-county" aria-pressed="false">Florence<b aria-hidden="true">&rarr;</b></button></li>
+        </ul>
+        <p class="sa-note">We also cover the towns around these. Not sure?</p>
+        <a class="sa-call" href="sms:5136159437">Call or text (513) 615-9437 <b aria-hidden="true">&rarr;</b></a>
+      </aside>
     </div>
   </section>
 
+  <div class="facts"><ul><li>5 areas</li><li>44 towns &amp; neighborhoods</li><li>Ohio + Kentucky</li><li>Free quotes</li></ul></div>
   <section class="section alt" id="areas">
     <div class="wrap">
       <div class="head reveal">
         <span class="eyebrow">Pick your area</span>
         <h2>Where we detail</h2>
-        <p>Every area has its own page with the neighborhoods and zip codes we cover.</p>
+        <p>We come to your driveway, office or parking garage on both sides of the river. Every area below has its own page with the neighborhoods and zip codes we cover. Not listed? Text us your address and we'll tell you if we cover it.</p>
+
       </div>
       <div class="area-grid">
         <article class="area-tile reveal" id="cincinnati" data-area="cincinnati">
@@ -273,8 +274,10 @@
   </section>
 
   <section class="photo-band">
-    <img src="assets/img/team-1000.webp" srcset="assets/img/team-600.webp 600w, assets/img/team-1000.webp 1000w" sizes="100vw" width="1000" height="1333" alt="Mobile hand wash on a black Mercedes-AMG" loading="lazy" />
-    <div class="wrap"><p>Mobile hand wash on a Mercedes-AMG.</p></div>
+    <figure class="wrap">
+      <img src="assets/img/wash-band-1600.webp" srcset="assets/img/wash-band-800.webp 800w, assets/img/wash-band-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="900" alt="LED Detailing pressure-washing a black Mercedes-AMG convertible" loading="lazy" decoding="async" />
+      <figcaption>Mobile hand wash on a Mercedes-AMG.</figcaption>
+    </figure>
   </section>
 
   <section class="section">
@@ -318,8 +321,8 @@
     </div>
   </section>
   <script src="assets/areas-data.js?v=3" defer></script>
-  <script src="assets/areas.js?v=3" defer></script>
-  <script src="assets/area-map.js?v=5" defer></script>
+  <script src="assets/areas.js?v=4" defer></script>
+  <script src="assets/area-map.js?v=7" defer></script>
   </main>
 
   <footer class="site-footer">
