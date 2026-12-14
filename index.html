@@ -19,8 +19,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/site.css?v=8" />
-  <link rel="preload" as="image" href="assets/img/hero-m-600.webp" media="(max-width: 700px)" />
+  <link rel="stylesheet" href="assets/site.css?v=13" />
+  <link rel="stylesheet" href="assets/areas.css?v=5" />
+  <link rel="preload" as="image" href="assets/img/hero-poster-tall.webp?v=4" media="(max-aspect-ratio: 1/1)" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -118,14 +119,14 @@
         <img src="assets/img/logo-160.webp" width="160" height="134" alt="" />
         <span class="brand-text"><b class="neon">LED</b><small>Luxury Elite Detailing</small></span>
       </a>
-      <nav class="nav-desktop" aria-label="Primary"><a href="index.html" aria-current="page">Home</a><a href="services.html">Services &amp; Pricing</a><a href="our-work.html">Our Work</a><a href="index.html#areas">Service Area</a></nav>
+      <nav class="nav-desktop" aria-label="Primary"><a href="index.html" aria-current="page">Home</a><a href="services.html">Services &amp; Pricing</a><a href="our-work.html">Our Work</a><a href="service-areas.html">Service Areas</a></nav>
       <a class="header-phone" href="tel:5136159437"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(513) 615-9437</a>
       <a class="btn btn-led btn-sm" href="#booking-form">Book</a>
       <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
     </div>
   </header>
   <nav class="menu" id="menu" aria-label="Mobile">
-    <a class="link" href="index.html" aria-current="page">Home</a><a class="link" href="services.html">Services &amp; Pricing</a><a class="link" href="our-work.html">Our Work</a><a class="link" href="index.html#areas">Service Area</a>
+    <a class="link" href="index.html" aria-current="page">Home</a><a class="link" href="services.html">Services &amp; Pricing</a><a class="link" href="our-work.html">Our Work</a><a class="link" href="service-areas.html">Service Areas</a>
     <a class="link" href="#booking-form">Book a Detail</a>
     <div class="menu-cta">
       <a class="btn btn-led btn-block" href="tel:5136159437"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call (513) 615-9437</a>
@@ -137,9 +138,9 @@
   <main id="main">
   <section class="hero">
     <picture class="hero-bg">
-      <source media="(max-width: 700px)" srcset="assets/img/hero-m-600.webp" />
-      <source srcset="assets/img/hero-1000.webp" type="image/webp" />
-      <img src="assets/hero.jpg" width="960" height="660" alt="Matte gray Mercedes GLC with headlights on, parked downtown at night" fetchpriority="high" />
+      <source media="(max-aspect-ratio: 1/1)" srcset="assets/img/hero-poster-tall.webp?v=4" type="image/webp" />
+      <source srcset="assets/img/hero-poster-wide.webp?v=4" type="image/webp" />
+      <img src="assets/img/hero-poster-wide.webp?v=4" width="1280" height="720" alt="Black car interior with purple ambient lighting" fetchpriority="high" />
     </picture>
     <div class="wrap">
       <span class="eyebrow">Mobile Detailing · Cincinnati &amp; NKY</span>
@@ -310,12 +311,18 @@
         <div>
           <span class="eyebrow blue">Service Area</span>
           <h2>Cincinnati and Northern Kentucky</h2>
-          <p style="margin-top:12px">We bring the detail to your driveway or office anywhere in our service area. Not sure if you're covered? Call or text and ask.</p>
+          <p style="margin-top:12px">We bring the detail to your driveway or office anywhere in our service area. Type your zip or town to check, or text us your address.</p>
         </div>
         <div>
-          <div class="chips"><span>Cincinnati, OH</span><span>Northern Kentucky</span><span>Or drop off at our location</span></div>
+          <form class="lookup-form" role="search" autocomplete="off">
+            <label class="sr-only" for="lk">Town, neighborhood or zip code</label>
+            <input id="lk" type="text" placeholder="Your zip or town" inputmode="search" />
+            <button class="btn btn-led" type="submit">Check</button>
+          </form>
+          <div class="lookup-result" aria-live="polite"></div>
+          <div class="chips"><a href="car-detailing-cincinnati.html">Cincinnati</a><a href="car-detailing-blue-ash-montgomery.html">Blue Ash &amp; Montgomery</a><a href="car-detailing-covington-kenton-county.html">Covington</a><a href="car-detailing-newport-campbell-county.html">Newport &amp; Fort Thomas</a><a href="car-detailing-florence-boone-county.html">Florence</a></div>
           <div class="row-actions">
-            <a class="btn btn-ghost" href="sms:5136159437"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Text to check your area</a>
+            <a class="btn btn-ghost" href="service-areas.html">See the full map</a>
           </div>
         </div>
       </div>
@@ -396,7 +403,7 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="services.html">Services &amp; Pricing</a></li>
             <li><a href="our-work.html">Our Work</a></li>
-            <li><a href="index.html#areas">Service Area</a></li>
+            <li><a href="service-areas.html">Service Areas</a></li>
           </ul></div>
           <div><h4>Services</h4><ul>
             <li><a href="services.html#interior">Interior Detailing</a></li>
@@ -434,8 +441,11 @@
   </div>
 
   <script src="assets/site.js?v=6"></script>
+  <script src="assets/hero-video.js?v=4"></script>
   <script src="assets/firebase-config.js?v=5"></script>
   <script src="assets/cart.js?v=7"></script>
   <script src="assets/lead-capture.js?v=7"></script>
+  <script src="assets/areas-data.js?v=3" defer></script>
+  <script src="assets/areas.js?v=3" defer></script>
 </body>
 </html>
