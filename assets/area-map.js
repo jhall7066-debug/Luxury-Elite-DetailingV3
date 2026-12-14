@@ -97,10 +97,12 @@
         { id: "state-line", type: "line", source: "omt", "source-layer": "boundary", filter: ["==", ["get", "admin_level"], 4],
           paint: { "line-color": "#4b4c58", "line-width": 1, "line-dasharray": [4, 3] } },
         { id: "zone-fill", type: "fill", source: "zone", paint: { "fill-color": "#f08ad8", "fill-opacity": 0.045 } },
+        { id: "zone-glow-wide", type: "line", source: "zone", layout: { "line-join": "round" },
+          paint: { "line-color": "#f08ad8", "line-width": 26, "line-blur": 20, "line-opacity": 0.28 } },
         { id: "zone-glow", type: "line", source: "zone", layout: { "line-join": "round" },
-          paint: { "line-color": "#f08ad8", "line-width": 10, "line-blur": 8, "line-opacity": 0.45 } },
+          paint: { "line-color": "#f08ad8", "line-width": 10, "line-blur": 6, "line-opacity": 0.6 } },
         { id: "zone-line", type: "line", source: "zone", layout: { "line-join": "round" },
-          paint: { "line-color": "#f6f0f4", "line-width": 2.2 } },
+          paint: { "line-color": "#fbeef7", "line-width": 2.6 } },
         { id: "road-names", type: "symbol", source: "omt", "source-layer": "transportation_name", minzoom: 13,
           layout: { "symbol-placement": "line", "text-field": ["get", "name"], "text-font": FONT, "text-size": 11, "text-letter-spacing": 0.05 },
           paint: { "text-color": "#8b8d99", "text-halo-color": "#0f1015", "text-halo-width": 1.4 } },
@@ -182,12 +184,15 @@
 
   function init() {
     var b = DATA.bounds;
+    /* Service Areas page on desktop: the selected-area card floats over the right side of the map,
+       so keep the service area centered in the part of the map that's left uncovered. */
+    var cardPad = root.closest(".sa-stage") && innerWidth >= 960 ? 370 : 0;
     try {
       map = new maplibregl.Map({
         container: canvasEl,
         style: style(),
         bounds: [[b[1], b[0]], [b[3], b[2]]],
-        fitBoundsOptions: { padding: innerWidth < 600 ? { top: 60, bottom: 56, left: 16, right: 56 } : { top: 70, bottom: 30, left: 30, right: 30 } },
+        fitBoundsOptions: { padding: innerWidth < 600 ? { top: 60, bottom: 56, left: 16, right: 56 } : { top: 70, bottom: 30, left: 30, right: 30 + cardPad } },
         minZoom: 8, maxZoom: 16, maxPitch: 70,
         attributionControl: false,
         cooperativeGestures: true,
@@ -207,6 +212,7 @@
       map.on("moveend", flipLabels);
       /* Every page opens over Cincinnati with the whole service area in view;
          on a city page that city's pin is the one highlighted. */
+      if (cardPad) map.setPadding({ top: 0, bottom: 0, left: 0, right: cardPad });
       map.jumpTo({ center: [-84.512, 39.11] });
     });
     map.on("error", function (e) { if (window.console) console.warn("[LED map]", e && e.error ? e.error.message : e); });

@@ -72,4 +72,16 @@
       if (m) m.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   });
+  /* Service Areas page: town buttons select that area on the map and stay highlighted. */
+  var picks = document.querySelectorAll("[data-pick]");
+  picks.forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.dispatchEvent(new CustomEvent("led:lookup", { detail: b.getAttribute("data-pick") }));
+      var m = document.querySelector(".led-map");
+      if (m && window.innerWidth < 960) m.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  document.addEventListener("led:area", function (e) {
+    picks.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-pick") === e.detail)); });
+  });
 })();

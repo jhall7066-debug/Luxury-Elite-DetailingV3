@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/site.css?v=13" />
-  <link rel="stylesheet" href="assets/areas.css?v=6" />
+  <link rel="stylesheet" href="assets/areas.css?v=7" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -174,18 +174,9 @@
   </nav>
 
   <main id="main">
-  <section class="page-hero sa-hero">
-    <div class="wrap">
-      <div class="crumbs"><a href="index.html">Home</a> / Service Areas</div>
-      <span class="eyebrow">Cincinnati &middot; Northern Kentucky &middot; Mobile</span>
-      <h1>Mobile Detailing Service Areas</h1>
-      <p class="sa-lede">Cincinnati and Northern Kentucky. Check your town or zip right under the map.</p>
-    </div>
-    <div class="strip"></div>
-  </section>
 
-  <section class="section sa-map" id="lookup">
-    <div class="wrap lookup-grid sa-grid">
+  <section class="sa-stage" id="lookup">
+    <div class="sa-shell">
       <div class="led-map">
         <div class="lm-frame">
           <div class="lm-canvas" role="region" aria-label="Map of the LED Detailing service area"></div>
@@ -210,18 +201,27 @@
           </div>
         </div>
       </div>
-      <div class="lookup reveal">
-        <span class="eyebrow blue">Check your address</span>
-        <h2>Do we come to you?</h2>
+      <aside class="sa-find">
+        <div class="crumbs"><a href="index.html">Home</a> / Service Areas</div>
+        <span class="eyebrow">Mobile detailing service areas</span>
+        <h1>Find your town</h1>
+        <p class="sa-sub">5 areas across Cincinnati &amp; Northern Kentucky. We detail at your address.</p>
         <form class="lookup-form" role="search" autocomplete="off">
           <label class="sr-only" for="lk">Town, neighborhood or zip code</label>
-          <input id="lk" type="text" placeholder="Town, neighborhood or zip" inputmode="search" />
+          <input id="lk" type="search" placeholder="Search a town or zip" inputmode="search" />
           <button class="btn btn-led" type="submit">Check</button>
         </form>
-        <p class="lookup-hint">Try <button type="button" data-try="Fort Thomas">Fort Thomas</button> or <button type="button" data-try="45208">45208</button></p>
         <div class="lookup-result" aria-live="polite"></div>
-        <p class="lookup-fallback">Not on the list? We may still cover it. <a href="sms:5136159437">Text your address</a> and we'll let you know.</p>
-      </div>
+        <ul class="sa-towns" aria-label="Show an area on the map">
+          <li><button type="button" data-pick="cincinnati" aria-pressed="true">Cincinnati<b aria-hidden="true">&rarr;</b></button></li>
+          <li><button type="button" data-pick="blue-ash-montgomery" aria-pressed="false">Blue Ash &amp; Montgomery<b aria-hidden="true">&rarr;</b></button></li>
+          <li><button type="button" data-pick="covington-kenton-county" aria-pressed="false">Covington<b aria-hidden="true">&rarr;</b></button></li>
+          <li><button type="button" data-pick="newport-campbell-county" aria-pressed="false">Newport &amp; Fort Thomas<b aria-hidden="true">&rarr;</b></button></li>
+          <li><button type="button" data-pick="florence-boone-county" aria-pressed="false">Florence<b aria-hidden="true">&rarr;</b></button></li>
+        </ul>
+        <p class="sa-note">We also cover the towns around these. Not sure?</p>
+        <a class="sa-call" href="sms:5136159437">Call or text (513) 615-9437 <b aria-hidden="true">&rarr;</b></a>
+      </aside>
     </div>
   </section>
 
@@ -315,8 +315,8 @@
     </div>
   </section>
   <script src="assets/areas-data.js?v=3" defer></script>
-  <script src="assets/areas.js?v=3" defer></script>
-  <script src="assets/area-map.js?v=5" defer></script>
+  <script src="assets/areas.js?v=4" defer></script>
+  <script src="assets/area-map.js?v=6" defer></script>
   </main>
 
   <footer class="site-footer">
