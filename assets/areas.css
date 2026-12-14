@@ -176,3 +176,20 @@
 }
 @media (prefers-reduced-motion: reduce) { .pm.on .pm-dot { animation: none; } }
 .area-card .lookup-result:not(:empty) + .chips { margin-top: 16px; }
+
+/* Service Areas page: map at the top (short headline, map, then the address check). */
+.sa-hero { padding: 26px 0 20px; }
+.sa-hero h1 { font-size: clamp(1.9rem, 7vw, 3.2rem); }
+.sa-hero .sa-lede { margin-top: 8px; font-size: 0.98rem; }
+.sa-map { padding-top: 18px; }
+.sa-grid { gap: 22px; }
+@media (max-width: 959px) {
+  .sa-map .lm-frame { height: min(440px, 56svh); }
+  .sa-grid > .lookup { padding-top: 0; }
+}
+@media (min-width: 960px) {
+  .sa-hero { padding: 40px 0 28px; }
+  .sa-map { padding-top: 32px; }
+  .sa-grid { gap: 40px; }
+  .sa-grid > .lookup { order: -1; }
+}
