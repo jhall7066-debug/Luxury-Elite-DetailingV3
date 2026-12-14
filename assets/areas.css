@@ -48,12 +48,12 @@
 .at-map:hover { color: #fff; }
 .at-link:hover { text-decoration: underline; }
 
-/* ---------- Photo band ---------- */
-.photo-band { position: relative; height: 62vw; max-height: 520px; overflow: hidden; }
-.photo-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 70%; }
-.photo-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(7,7,10,.85), rgba(7,7,10,0) 45%); }
-.photo-band .wrap { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 1; }
-.photo-band p { font-size: 0.88rem; color: #d3d3dc; }
+/* ---------- Photo band (framed, not stretched edge to edge, so the photo stays sharp) ---------- */
+.photo-band { padding: 8px 0 12px; }
+.photo-band figure { position: relative; margin: 0 auto; max-width: 1160px; }
+.photo-band img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-lg, 10px); border: 1px solid var(--line-2); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.photo-band figure::after { content: ""; position: absolute; inset: 0 var(--gutter); border-radius: var(--r-lg, 10px); background: linear-gradient(to top, rgba(7,7,10,.7), rgba(7,7,10,0) 35%); pointer-events: none; }
+.photo-band figcaption { position: absolute; left: calc(var(--gutter) + 18px); bottom: 14px; z-index: 1; font-size: 0.88rem; color: #d3d3dc; }
 
 .two-col { display: grid; gap: 10px; }
 
@@ -225,3 +225,11 @@
   .sa-stage .lm-quote { min-height: 48px; }
 }
 @media (min-width: 1280px) { .sa-shell { grid-template-columns: 440px 1fr; } .sa-find { padding-left: 48px; } }
+
+/* Map: instant preview (outline + pins) underneath; the live map fades in over it when its streets are drawn. */
+.lm-preview { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: radial-gradient(ellipse at 45% 50%, #17141c 0%, #0f1015 70%); }
+.lm-preview svg { position: absolute; inset: 0; }
+.lm-preview .pm { z-index: 1; }
+.lm-frame .lm-canvas { z-index: 1; opacity: 0; pointer-events: none; transition: opacity .6s ease; }
+.lm-live .lm-frame .lm-canvas { opacity: 1; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .lm-frame .lm-canvas { transition: none; } }

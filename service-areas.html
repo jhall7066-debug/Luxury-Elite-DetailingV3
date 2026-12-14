@@ -20,7 +20,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/site.css?v=13" />
-  <link rel="stylesheet" href="assets/areas.css?v=7" />
+  <link rel="stylesheet" href="assets/areas.css?v=8" />
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
+  <link rel="preconnect" href="https://s3.amazonaws.com" crossorigin />
+  <link rel="preload" as="script" href="assets/vendor/maplibre-gl.js" />
+  <link rel="preload" as="style" href="assets/vendor/maplibre-gl.css" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -270,8 +274,10 @@
   </section>
 
   <section class="photo-band">
-    <img src="assets/img/team-1000.webp" srcset="assets/img/team-600.webp 600w, assets/img/team-1000.webp 1000w" sizes="100vw" width="1000" height="1333" alt="Mobile hand wash on a black Mercedes-AMG" loading="lazy" />
-    <div class="wrap"><p>Mobile hand wash on a Mercedes-AMG.</p></div>
+    <figure class="wrap">
+      <img src="assets/img/wash-band-1600.webp" srcset="assets/img/wash-band-800.webp 800w, assets/img/wash-band-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="900" alt="LED Detailing pressure-washing a black Mercedes-AMG convertible" loading="lazy" decoding="async" />
+      <figcaption>Mobile hand wash on a Mercedes-AMG.</figcaption>
+    </figure>
   </section>
 
   <section class="section">
@@ -316,7 +322,7 @@
   </section>
   <script src="assets/areas-data.js?v=3" defer></script>
   <script src="assets/areas.js?v=4" defer></script>
-  <script src="assets/area-map.js?v=6" defer></script>
+  <script src="assets/area-map.js?v=7" defer></script>
   </main>
 
   <footer class="site-footer">
